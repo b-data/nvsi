@@ -20,6 +20,10 @@ cd /tmp
 git clone https://gitlab.b-data.ch/neovim/neovim.git
 cd neovim
 git switch --detach "$TAG"
+rm -rf .git
+
+# Install Zig
+install-zig.sh
 
 # Build and install
 dpkgArch="$(dpkg --print-architecture)"

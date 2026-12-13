@@ -11,13 +11,15 @@ RUN apt-get update \
   && apt-get -y install --no-install-recommends \
     build-essential \
     ca-certificates \
-    cmake \
     curl \
     $CC \
     gettext \
     git \
     ninja-build \
-    unzip
+    python3-pip \
+    unzip \
+  && export PIP_BREAK_SYSTEM_PACKAGES=1 \
+  && pip install cmake
 
 COPY scripts/*.sh /usr/bin/
 
@@ -29,6 +31,10 @@ ARG BUILD_TYPE=RelWithDebInfo
 ARG MODE=install
 
 RUN start.sh
+
+RUN export PIP_BREAK_SYSTEM_PACKAGES=1 \
+  && pip uninstall -y cmake \
+  && rm -rf /usr/local/lib/python*
 
 FROM scratch
 
