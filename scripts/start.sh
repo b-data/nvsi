@@ -21,6 +21,9 @@ git clone https://gitlab.b-data.ch/neovim/neovim.git
 cd neovim
 git switch --detach "$TAG"
 
+# Install Zig
+install-zig.sh
+
 # Build and install
 dpkgArch="$(dpkg --print-architecture)"
 if echo "$MODE" | grep -q ^"install"; then
